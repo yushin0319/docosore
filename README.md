@@ -6,43 +6,14 @@
 
 ## スタック
 
-- Framework: Next.js 16（App Router）/ React 19 / TypeScript 7
-- UI: MUI v9 + Emotion（`@mui/material-nextjs` の `AppRouterCacheProvider`）
+- Framework: Next.js（App Router）/ React / TypeScript
+- UI: MUI + Emotion（`@mui/material-nextjs` の `AppRouterCacheProvider`）
 - Map: Leaflet + react-leaflet
-- データ: CSV（PapaParse）+ GeoJSON。国旗は ISO 3166 の 3 文字コードを i18n-iso-countries で 2 文字に変換して flagcdn.com の画像を表示
+- データ: CSV（PapaParse）+ GeoJSON。国旗は i18n-iso-countries で ISO 3166 の 2 文字コードに変換し、flagcdn.com の画像を表示
 - テスト: vitest + @testing-library/react + happy-dom
 - Lint: Biome / Husky + lint-staged
 - パッケージマネージャ: npm（`package-lock.json`）
-- 依存の `overrides`: `postcss ^8.5.25` / `sharp ^0.35.5`（推移的依存の high 脆弱性を潰すため。#128）
-
-## 構成
-
-```
-src/app/
-  page.tsx                ルート
-  about/page.tsx          About
-  layout.tsx              Next.js レイアウト（AppRouterCacheProvider + ThemeRegistry）
-  types.ts                CountryRow 型
-  constants.ts            INDICATORS（9 指標）
-  hooks/                  useCSVData / useRanking
-  utils/format.ts         数値の日本語表記（兆・億・万）と国旗 URL の組み立て
-  components/
-    Home.tsx              メイン（「国を検索」「ランキング」の 2 タブ。地図は SSR 無しで動的読み込み）
-    MapViewer.tsx         Leaflet 地図（国クリックで選択、上位 N 国を濃淡表示）
-    SearchBar.tsx         国名検索
-    CountryCard.tsx       国情報カード
-    RankingTab.tsx        ランキング（指標の切り替え・上位 N 国スライダー・上位 10 国の表）
-    FlyToCountry.tsx      選択した国の中心へ flyTo で移動（スマホ幅のみ）
-    ZoomBoundController.tsx ズームに応じて地図の移動範囲（maxBounds）を切り替える
-    ThemeRegistry.tsx     MUI テーマ
-    __tests__/            CountryCard / RankingTab / SearchBar のテスト
-  utils/__tests__/        format のテスト
-src/test-setup.ts         vitest のセットアップ（jest-dom 拡張）
-public/
-  df_merged.csv           国別データ
-  world.geojson           世界地図ポリゴン
-next.config.ts / vitest.config.ts / biome.json
-```
+- `package.json` の `overrides`（`postcss` / `sharp`）は推移的依存の脆弱性対応
 
 ## 機能
 
