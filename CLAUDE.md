@@ -6,11 +6,11 @@
 
 ## 技術スタック
 
-- **Framework**: Next.js 15（App Router）/ React 19 / TypeScript 5
-- **UI**: MUI v7 + Emotion
+- **Framework**: Next.js 16（App Router）/ React 19 / TypeScript 7
+- **UI**: MUI v9 + Emotion
 - **地図**: Leaflet + react-leaflet
 - **データ**: CSV（PapaParse でパース）/ GeoJSON
-- **テスト**: Vitest 4 + @testing-library/react + happy-dom
+- **テスト**: Vitest 5 + @testing-library/react + happy-dom
 
 ## ディレクトリ構成
 
@@ -41,7 +41,7 @@ npm install
 npm run dev          # localhost:3000
 npm run build        # 本番ビルド
 npm test             # vitest run
-npm run lint         # ESLint
+npm run lint         # Biome
 ```
 
 ## テスト方針
@@ -53,4 +53,5 @@ npm run lint         # ESLint
 
 ## CI/CD
 
+- `ci.yml`: Biome / tsc / build / test（npm ci）
 - `gemini-review.yml`: PR 自動レビュー
